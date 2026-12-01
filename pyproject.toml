@@ -1,0 +1,39 @@
+[project]
+name = "marlowe-finch"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Emiliano2122", email = "emilianosf2001@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "pandas>=3.1.2",
+]
+
+[project.scripts]
+marlowe-finch = "marlowe_finch:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
+
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=marlowe_finch --cov-report=term-missing"
