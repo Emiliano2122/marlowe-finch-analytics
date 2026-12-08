@@ -8,7 +8,22 @@ STAGED_FILE = Path("data/staged/online_retail_raw.parquet")
 CLEAN_FILE = Path("data/staged/online_retail_clean.parquet")
 
 # Stock codes that are not products (fees, postage, manual adjustments...)
-NON_PRODUCT_CODES = {"POST", "D", "DOT", "M", "BANK CHARGES", "CRUK", "AMAZONFEE"}
+NON_PRODUCT_CODES = {
+    "POST",
+    "D",
+    "DOT",
+    "M",
+    "BANK CHARGES",
+    "CRUK",
+    "AMAZONFEE",
+    "S",
+    "B",
+    "ADJUST",
+    "ADJUST2",
+    "TEST001",
+    "TEST002",
+    "PADS",
+}
 
 
 def drop_exact_duplicates(df: pd.DataFrame) -> pd.DataFrame:
