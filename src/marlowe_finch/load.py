@@ -79,7 +79,8 @@ INSERTS = {
     ),
     "products": (
         "INSERT INTO products (stock_code, description, is_product) "
-        "VALUES (%s, %s, %s) ON CONFLICT (stock_code) DO NOTHING"
+        "VALUES (%s, %s, %s) ON CONFLICT (stock_code) DO UPDATE "
+        "SET description = EXCLUDED.description, is_product = EXCLUDED.is_product"
     ),
     "invoices": (
         "INSERT INTO invoices "

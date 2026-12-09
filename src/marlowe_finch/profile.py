@@ -4,10 +4,9 @@ from pathlib import Path
 
 import pandas as pd
 
-STAGED_FILE = Path("data/staged/online_retail_raw.parquet")
+from marlowe_finch.clean import NON_PRODUCT_CODES
 
-# Stock codes that are not products (fees, postage, manual adjustments...)
-NON_PRODUCT_CODES = {"POST", "D", "DOT", "M", "BANK CHARGES", "CRUK", "AMAZONFEE"}
+STAGED_FILE = Path("data/staged/online_retail_raw.parquet")
 
 
 def profile(staged_file: Path = STAGED_FILE) -> dict[str, int]:

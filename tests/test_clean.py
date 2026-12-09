@@ -83,7 +83,9 @@ def test_flag_free_items_needs_positive_quantity():
     assert flag_free_items(df)["is_free_item"].tolist() == [True, False, False]
 
 
-@pytest.mark.parametrize("code", ["POST", "post", "BANK CHARGES", "M", "DOT"])
+@pytest.mark.parametrize(
+    "code", ["POST", "post", "BANK CHARGES", "M", "DOT", "S", "ADJUST"]
+)
 def test_flag_non_products_detects_known_codes(code):
     result = flag_non_products(make_frame(stock_code=[code]))
     assert not result["is_product"].iloc[0]
