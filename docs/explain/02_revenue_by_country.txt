@@ -1,0 +1,54 @@
+                                                                                       QUERY PLAN
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=150828.16..150828.20 rows=15 width=166) (actual time=8674.792..8674.822 rows=15 loops=1)
+   Buffers: shared hit=13 read=9960, temp read=10790 written=10829
+   ->  Sort  (cost=150828.16..150828.26 rows=41 width=166) (actual time=8674.788..8674.814 rows=15 loops=1)
+         Sort Key: (round(by_country.revenue, 2)) DESC
+         Sort Method: top-N heapsort  Memory: 27kB
+         Buffers: shared hit=13 read=9960, temp read=10790 written=10829
+         ->  WindowAgg  (cost=150825.10..150827.15 rows=41 width=166) (actual time=8671.965..8672.107 rows=43 loops=1)
+               Buffers: shared hit=10 read=9960, temp read=10790 written=10829
+               ->  WindowAgg  (cost=150825.10..150825.92 rows=41 width=102) (actual time=8671.711..8671.847 rows=43 loops=1)
+                     Buffers: shared hit=10 read=9960, temp read=10790 written=10829
+                     ->  Sort  (cost=150825.10..150825.21 rows=41 width=62) (actual time=8658.326..8658.360 rows=43 loops=1)
+                           Sort Key: by_country.revenue DESC
+                           Sort Method: quicksort  Memory: 28kB
+                           Buffers: shared hit=10 read=9960, temp read=10790 written=10829
+                           ->  Subquery Scan on by_country  (cost=135657.81..150824.00 rows=41 width=62) (actual time=3050.896..8658.237 rows=43 loops=1)
+                                 Buffers: shared hit=10 read=9960, temp read=10790 written=10829
+                                 ->  GroupAggregate  (cost=135657.81..150823.59 rows=41 width=62) (actual time=3050.888..8658.196 rows=43 loops=1)
+                                       Group Key: i.country
+                                       Buffers: shared hit=10 read=9960, temp read=10790 written=10829
+                                       ->  Sort  (cost=135657.81..137824.28 rows=866587 width=35) (actual time=3045.346..3338.677 rows=1003684 loops=1)
+                                             Sort Key: i.country
+                                             Sort Method: external merge  Disk: 46456kB
+                                             Buffers: shared hit=3 read=9960, temp read=8509 written=8534
+                                             ->  Hash Join  (cost=1745.56..26492.23 rows=866587 width=35) (actual time=170.978..1468.289 rows=1003684 loops=1)
+                                                   Hash Cond: (l.stock_code = p.stock_code)
+                                                   Buffers: shared read=9960
+                                                   ->  Hash Join  (cost=1541.38..24004.99 rows=869044 width=41) (actual time=106.060..950.077 rows=1007913 loops=1)
+                                                         Hash Cond: (l.invoice_no = i.invoice_no)
+                                                         Buffers: shared read=9875
+                                                         ->  Seq Scan on invoice_lines l  (cost=0.00..19767.31 rows=1027082 width=23) (actual time=18.161..398.944 rows=1027017 loops=1)
+                                                               Filter: ((NOT is_adjustment) AND (NOT is_free_item))
+                                                               Rows Removed by Filter: 6014
+                                                               Buffers: shared read=9437
+                                                         ->  Hash  (cost=974.23..974.23 rows=45372 width=25) (actual time=87.073..87.074 rows=45331 loops=1)
+                                                               Buckets: 65536  Batches: 1  Memory Usage: 3059kB
+                                                               Buffers: shared read=438
+                                                               ->  Seq Scan on invoices i  (cost=0.00..974.23 rows=45372 width=25) (actual time=11.144..65.279 rows=45331 loops=1)
+                                                                     Filter: (NOT is_cancellation)
+                                                                     Rows Removed by Filter: 8292
+                                                                     Buffers: shared read=438
+                                                   ->  Hash  (cost=138.05..138.05 rows=5290 width=6) (actual time=64.615..64.617 rows=5290 loops=1)
+                                                         Buckets: 8192  Batches: 1  Memory Usage: 263kB
+                                                         Buffers: shared read=85
+                                                         ->  Seq Scan on products p  (cost=0.00..138.05 rows=5290 width=6) (actual time=9.746..62.500 rows=5290 loops=1)
+                                                               Filter: is_product
+                                                               Rows Removed by Filter: 15
+                                                               Buffers: shared read=85
+ Planning:
+   Buffers: shared hit=234 read=54 dirtied=3
+ Planning Time: 280.804 ms
+ Execution Time: 8719.078 ms
+(51 rows)

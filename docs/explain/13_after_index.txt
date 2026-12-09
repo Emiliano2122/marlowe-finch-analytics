@@ -1,0 +1,39 @@
+                                                                         QUERY PLAN
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=10646.22..10814.39 rows=4805 width=44) (actual time=40.970..42.872 rows=25 loops=1)
+   Group Key: ((date_trunc('month'::text, i.invoice_date))::date)
+   Buffers: shared hit=4701
+   ->  Sort  (cost=10646.22..10658.23 rows=4805 width=14) (actual time=40.823..41.176 rows=5511 loops=1)
+         Sort Key: ((date_trunc('month'::text, i.invoice_date))::date)
+         Sort Method: quicksort  Memory: 451kB
+         Buffers: shared hit=4701
+         ->  Nested Loop  (cost=1610.38..10352.39 rows=4805 width=14) (actual time=21.132..39.713 rows=5511 loops=1)
+               Buffers: shared hit=4698
+               ->  Index Scan using products_pkey on products p  (cost=0.28..8.30 rows=1 width=6) (actual time=0.037..0.039 rows=1 loops=1)
+                     Index Cond: (stock_code = '85123A'::text)
+                     Filter: is_product
+                     Buffers: shared hit=3
+               ->  Hash Join  (cost=1610.09..10272.01 rows=4805 width=24) (actual time=21.074..38.077 rows=5511 loops=1)
+                     Hash Cond: (l.invoice_no = i.invoice_no)
+                     Buffers: shared hit=4695
+                     ->  Bitmap Heap Scan on invoice_lines l  (cost=68.71..8715.72 rows=5679 width=23) (actual time=1.722..16.533 rows=5645 loops=1)
+                           Recheck Cond: (stock_code = '85123A'::text)
+                           Filter: ((NOT is_adjustment) AND (NOT is_free_item))
+                           Rows Removed by Filter: 8
+                           Heap Blocks: exact=4250
+                           Buffers: shared hit=4257
+                           ->  Bitmap Index Scan on idx_lines_stock_code  (cost=0.00..67.30 rows=5716 width=0) (actual time=1.119..1.119 rows=5653 loops=1)
+                                 Index Cond: (stock_code = '85123A'::text)
+                                 Buffers: shared hit=7
+                     ->  Hash  (cost=974.23..974.23 rows=45372 width=15) (actual time=19.019..19.020 rows=45331 loops=1)
+                           Buckets: 65536  Batches: 1  Memory Usage: 2593kB
+                           Buffers: shared hit=438
+                           ->  Seq Scan on invoices i  (cost=0.00..974.23 rows=45372 width=15) (actual time=0.016..8.982 rows=45331 loops=1)
+                                 Filter: (NOT is_cancellation)
+                                 Rows Removed by Filter: 8292
+                                 Buffers: shared hit=438
+ Planning:
+   Buffers: shared hit=356
+ Planning Time: 1.789 ms
+ Execution Time: 43.429 ms
+(36 rows)
