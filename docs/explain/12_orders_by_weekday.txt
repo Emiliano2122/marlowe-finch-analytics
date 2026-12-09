@@ -1,0 +1,40 @@
+                                                                        QUERY PLAN
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+ WindowAgg  (cost=134065.24..149185.42 rows=40407 width=108) (actual time=8268.042..8268.096 rows=7 loops=1)
+   Buffers: shared hit=561 read=9405, temp read=7228 written=7263
+   ->  GroupAggregate  (cost=134065.24..147771.17 rows=40407 width=44) (actual time=3440.705..8266.205 rows=7 loops=1)
+         Group Key: ((EXTRACT(isodow FROM i.invoice_date))::integer)
+         Buffers: shared hit=561 read=9405, temp read=7228 written=7263
+         ->  Sort  (cost=134065.24..136231.71 rows=866587 width=21) (actual time=2375.736..2889.789 rows=1003684 loops=1)
+               Sort Key: ((EXTRACT(isodow FROM i.invoice_date))::integer)
+               Sort Method: external merge  Disk: 32080kB
+               Buffers: shared hit=558 read=9405, temp read=5870 written=5895
+               ->  Hash Join  (cost=1745.56..30825.17 rows=866587 width=21) (actual time=39.335..1614.088 rows=1003684 loops=1)
+                     Hash Cond: (l.stock_code = p.stock_code)
+                     Buffers: shared hit=555 read=9405
+                     ->  Hash Join  (cost=1541.38..24004.99 rows=869044 width=31) (actual time=33.095..826.236 rows=1007913 loops=1)
+                           Hash Cond: (l.invoice_no = i.invoice_no)
+                           Buffers: shared hit=470 read=9405
+                           ->  Seq Scan on invoice_lines l  (cost=0.00..19767.31 rows=1027082 width=23) (actual time=0.293..334.961 rows=1027017 loops=1)
+                                 Filter: ((NOT is_adjustment) AND (NOT is_free_item))
+                                 Rows Removed by Filter: 6014
+                                 Buffers: shared hit=32 read=9405
+                           ->  Hash  (cost=974.23..974.23 rows=45372 width=15) (actual time=32.495..32.506 rows=45331 loops=1)
+                                 Buckets: 65536  Batches: 1  Memory Usage: 2593kB
+                                 Buffers: shared hit=438
+                                 ->  Seq Scan on invoices i  (cost=0.00..974.23 rows=45372 width=15) (actual time=0.019..17.491 rows=45331 loops=1)
+                                       Filter: (NOT is_cancellation)
+                                       Rows Removed by Filter: 8292
+                                       Buffers: shared hit=438
+                     ->  Hash  (cost=138.05..138.05 rows=5290 width=6) (actual time=2.263..2.264 rows=5290 loops=1)
+                           Buckets: 8192  Batches: 1  Memory Usage: 263kB
+                           Buffers: shared hit=85
+                           ->  Seq Scan on products p  (cost=0.00..138.05 rows=5290 width=6) (actual time=0.036..1.351 rows=5290 loops=1)
+                                 Filter: is_product
+                                 Rows Removed by Filter: 15
+                                 Buffers: shared hit=85
+ Planning:
+   Buffers: shared hit=280
+ Planning Time: 2.568 ms
+ Execution Time: 8344.485 ms
+(37 rows)
