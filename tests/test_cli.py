@@ -22,3 +22,9 @@ def test_missing_input_returns_error_code(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     assert main(["ingest"]) == EXIT_ERROR
     assert "error:" in capsys.readouterr().err
+
+
+def test_report_without_sql_folder_returns_error_code(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    assert main(["report"]) == EXIT_ERROR
+    assert "error:" in capsys.readouterr().err
