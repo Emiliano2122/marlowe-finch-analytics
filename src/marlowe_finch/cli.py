@@ -3,13 +3,13 @@
 import argparse
 import sys
 
-import psycopg
+lazy import psycopg
 
-from marlowe_finch import clean as clean_step
-from marlowe_finch import ingest as ingest_step
-from marlowe_finch import load as load_step
-from marlowe_finch import profile as profile_step
-from marlowe_finch import report as report_step
+lazy from marlowe_finch import clean as clean_step
+lazy from marlowe_finch import ingest as ingest_step
+lazy from marlowe_finch import load as load_step
+lazy from marlowe_finch import profile as profile_step
+lazy from marlowe_finch import report as report_step
 
 EXIT_OK = 0
 EXIT_ERROR = 1  # missing file or other runtime problem
