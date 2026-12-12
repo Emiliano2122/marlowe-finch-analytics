@@ -7,7 +7,6 @@ All notable changes are listed here. The format follows
 ## [Unreleased]
 
 ### Planned
-- `report` command, dashboard and two-page insights report.
 - Lazy imports experiment (PEP 810) and its ADR.
 
 ## [0.1.0] - 2026-12-09
@@ -16,6 +15,7 @@ First tagged version: the pipeline works end to end and the business questions c
 answered from SQL.
 
 ### Added
+- report command and HTML dashboard (reports/dashboard.html).
 - Project tooling: uv, ruff, pytest with coverage, pre-commit (#2).
 - `ingest`: reads both sheets of the raw export and stages them as Parquet.
 - `profile`: counts duplicates, missing values, negative quantities, zero prices,
