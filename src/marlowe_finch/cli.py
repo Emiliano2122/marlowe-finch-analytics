@@ -9,6 +9,7 @@ from marlowe_finch import clean as clean_step
 from marlowe_finch import ingest as ingest_step
 from marlowe_finch import load as load_step
 from marlowe_finch import profile as profile_step
+from marlowe_finch import report as report_step
 
 EXIT_OK = 0
 EXIT_ERROR = 1  # missing file or other runtime problem
@@ -40,6 +41,12 @@ def cmd_load(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def cmd_report(args: argparse.Namespace) -> int:
+    path = report_step.report()
+    print(f"Dashboard written to {path}")
+    return EXIT_OK
+
+
 def cmd_run(args: argparse.Namespace) -> int:
     for command in (cmd_ingest, cmd_clean, cmd_load):
         command(args)
@@ -57,6 +64,7 @@ def build_parser() -> argparse.ArgumentParser:
         "profile": (cmd_profile, "Count data-quality issues in the staged data."),
         "clean": (cmd_clean, "Apply the documented cleaning rules."),
         "load": (cmd_load, "Load the clean data into PostgreSQL (idempotent)."),
+        "report": (cmd_report, "Run the SQL queries and build the HTML dashboard."),
         "run": (cmd_run, "Run ingest, clean and load in order."),
     }
     for name, (func, help_text) in commands.items():
